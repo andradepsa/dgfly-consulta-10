@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- Dragonfly consulta 10 de 10 - versao 2026-12-25 18:32 America/Sao_Paulo - andradepsageral2@gmail.com
+     Pagina de consulta atras de https://dgfly.pages.dev/ (MMC escolhe, sem espera).
+     Nao criar outra pagina de consulta fora das 10; corrigir esta. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dragonfly Resolver - resolve 10</title><meta name="robots" content="noindex">
+<style>body{font-family:system-ui,Arial,sans-serif;margin:40px auto;max-width:640px;padding:0 16px;color:#0f172a}input,button{width:100%;padding:12px;margin-top:10px;border-radius:10px;border:1px solid #cbd5e1}button{background:#0284c7;color:#fff;font-weight:800;border:0;cursor:pointer}#out{margin-top:14px;font-weight:700;word-break:break-all}</style></head>
+<body><h1>Resolve a code</h1><p>Dragonfly Resolver page 10 of 10. Main page: <a href="https://dgfly.pages.dev/">dgfly.pages.dev</a></p>
+<input id="code" placeholder="Dragonfly-..."><button id="go">Open URL</button><div id="out"></div>
+<script>
+const $=id=>document.getElementById(id);
+async function resolve(code){
+  code=code.trim(); const suf=code.split(/[-_.~]/).pop();
+  if(!suf) return null;
+  const f='data/p-'+suf.charCodeAt(0).toString(16).padStart(2,'0')+'.json';
+  const r=await fetch(f,{cache:'force-cache'}); if(!r.ok) return null;
+  const d=await r.json(); return d[code]||null;
+}
+$('go').onclick=async()=>{const c=$('code').value; $('out').textContent='Searching...';
+  const u=await resolve(c).catch(()=>null);
+  $('out').innerHTML=u?'<a href="'+u+'">'+u+'</a>':'Code not found on this page. Try the main page.';};
+const q=new URLSearchParams(location.search).get('code');
+if(q){$('code').value=q;$('go').click();}
+</script></body></html>
