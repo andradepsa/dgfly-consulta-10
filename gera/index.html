@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<!-- Dragonfly gerar 10 de 10 - versao 2026-12-25 18:32 America/Sao_Paulo - andradepsageral2@gmail.com
+     Pagina de gerar atras de https://dgfly.pages.dev/ (MMC escolhe, sem espera).
+     Mesma URL, mesmo codigo. Nao criar outra pagina de gerar fora das 10; corrigir esta. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dragonfly Resolver - get a code 10</title><meta name="robots" content="noindex">
+<style>body{font-family:system-ui,Arial,sans-serif;margin:40px auto;max-width:640px;padding:0 16px;color:#0f172a}input,button{width:100%;padding:12px;margin-top:10px;border-radius:10px;border:1px solid #cbd5e1}button{background:#0d9488;color:#fff;font-weight:800;border:0;cursor:pointer}#out{margin-top:14px;font-weight:700;word-break:break-all}</style></head>
+<body><h1>Get a code</h1><p>Dragonfly Resolver page 10 of 10. Main page: <a href="https://dgfly.pages.dev/">dgfly.pages.dev</a></p>
+<input id="url" placeholder="https://..."><button id="go">Get code</button><div id="out"></div>
+<script>
+const API='https://dragonfly-resolver.andradepsa-633.workers.dev'; const $=id=>document.getElementById(id);
+async function sha(s){return new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))}
+async function hashCode(url){const A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';const h=await sha(url);let s='';for(let i=0;i<12;i++)s+=A[h[i]%62];return'Dragonfly-'+s}
+async function known(url){const h=await sha(url);const f='data/u-'+(h[0]>>2).toString().padStart(2,'0')+'.json';
+  const r=await fetch(f,{cache:'force-cache'}); if(!r.ok) return null; const d=await r.json(); return d[url]||null}
+$('go').onclick=async()=>{const u=$('url').value.trim(); if(!u)return; $('out').textContent='Working...';
+  try{const k=await known(u); if(k){$('out').textContent=k; return;}
+  const code=await hashCode(u);
+  try{const r=await fetch(API+'/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:u,code})});
+    const d=await r.json(); $('out').textContent=d.code||code;}
+  catch(e){$('out').textContent=code;}
+  }catch(e){$('out').textContent='Could not get a code.'}};
+</script></body></html>
